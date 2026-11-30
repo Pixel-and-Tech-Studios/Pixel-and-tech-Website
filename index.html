@@ -592,23 +592,25 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
     </div>
   </section>
 
-  <section id="hiring">
-    <div class="wrap contact-grid">
-      <div>
-        <h2>Join our team</h2>
-        <p class="lede">We always love having like-minded people on our team. We’re not hiring right now, but if you’d like to work with us, leave your name and email below and tell us a little about yourself. We’ll see what we can do.</p>
-        <p class="hiring-note">Based in Newcastle upon Tyne</p>
-      </div>
-      <form id="joinForm">
-        <label>Your name<input name="name" required autocomplete="name"></label>
-        <label>Your email<input name="email" type="email" required autocomplete="email"></label>
-        <label>What do you do?<input name="role" placeholder="For example: game artist, developer, designer"></label>
-        <label>About you<textarea name="msg" required></textarea></label>
-        <button class="btn" type="submit">Get in touch</button>
-        <p class="form-note">This opens your email app with the message ready to send to us.</p>
-      </form>
+ <section id="hiring">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Join our team</h2>
+      <p class="lede">We always love having like-minded people on our team. We’re not hiring right now, but if you’d like to work with us, leave your name and email below and tell us a little about yourself. We’ll see what we can do.</p>
+      <p class="hiring-note">Based in Newcastle upon Tyne</p>
     </div>
-  </section>
+
+    <form id="joinForm">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+      <label>What do you do?<input name="role" placeholder="For example: game artist, developer, designer"></label>
+      <label>About you<textarea name="msg" required></textarea></label>
+
+      <button class="btn" type="submit">Get in touch</button>
+      <p class="form-note">Your message will be sent directly to our team.</p>
+    </form>
+  </div>
+</section>
 
   <section id="faq">
     <div class="wrap">
@@ -1095,10 +1097,56 @@ nameIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefau
 renderScores();
 
 /* ---- newsletter ---- */
-document.getElementById('newsForm').addEventListener('submit',function(e){
+document.getElementById('newsForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  var em=e.target.email.value;
-  location.href='mailto:pixelandtech.uk@gmail.com?subject='+encodeURIComponent('Newsletter sign-up')+'&body='+encodeURIComponent('Please add me to the Pixel and Tech Studio newsletter.\n\nEmail: '+em);
+
+  var form = e.target;
+  var em = form.email.value;
+
+  try {
+    var response = await fetch('https://formspree.io/f/xljbyrza', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+
+    if (response.ok) {
+      alert('Thank you for subscribing to our newsletter!');
+      form.reset();
+    } else {
+      alert('Subscription failed. Please try again.');
+    }
+  } catch (error) {
+    alert('Something went wrong. Please check your connection.');
+  }
+});
+
+/* ---- hiring ---- */
+document.getElementById('joinForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  var form = e.target;
+
+  try {
+    var response = await fetch('https://formspree.io/f/xzerlpow', {
+      method: 'POST',
+      body: new FormData(form),
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+
+    if (response.ok) {
+      alert('Thank you! Your message has been sent successfully.');
+      form.reset();
+    } else {
+      alert('Message could not be sent. Please try again.');
+    }
+  } catch (error) {
+    alert('Something went wrong. Please check your connection.');
+  }
 });
 
 /* ---- press kit ---- */
