@@ -13,6 +13,10 @@
 - Check `git branch --show-current` says `my-changes` before any change.
 - Push with `git push -u origin my-changes` (the branch must track `origin/my-changes`, never `origin/main`).
 - No `CLAUDE.md` file.
+- **Publishing to `main` (owner does the merge):** when asked, rebuild branch `ready-for-main` from the latest `origin/main`
+  plus only the site files from `my-changes` (`git checkout origin/my-changes -- index.html TODO.md` etc., never `details.md`),
+  push it, and give the owner the compare link. The owner opens and merges the pull request on GitHub. Never merge it myself.
+  (`.gitignore` can't be used to keep `details.md` off `main`: the file is tracked, and untracked files are lost when a session ends.)
 - After each pushed change, give the owner the **branch preview link** (not GitHub, not the main site).
   Preview link: https://pixel-and-tech-preview.netlify.app (see section 9). Check it shows the new commit before sharing.
 
