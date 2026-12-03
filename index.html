@@ -248,6 +248,19 @@ nav a:hover{border-bottom-color:var(--magenta)}
 .foot-dc svg{width:18px;height:18px}
 .foot-dc .tip{background:#1B1A4B;color:#FFFFFF;border-color:#1B1A4B}
 .foot-dc .tip::after{border-top-color:#1B1A4B}
+/* "Opening Discord" overlay, same look as the page loader */
+.dc-go{position:fixed;inset:0;z-index:95;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:1.5rem;text-align:center;padding:1.5rem}
+.dc-go .lm{display:grid;grid-template-columns:repeat(2,34px);gap:8px}
+.dc-go .lm i{display:block;width:34px;height:34px;transform:scale(0);animation:pop .25s cubic-bezier(.3,1.6,.5,1) forwards}
+.dc-go .lm i:nth-child(1){background:var(--magenta);animation-delay:0s}
+.dc-go .lm i:nth-child(2){background:var(--sun);animation-delay:.08s}
+.dc-go .lm i:nth-child(3){background:var(--cyan);animation-delay:.16s}
+.dc-go .lm i:nth-child(4){background:var(--ink);animation-delay:.24s}
+.dc-go .bar{display:flex;gap:4px}
+.dc-go .bar b{display:block;width:14px;height:14px;background:var(--line);animation:fillpx .12s forwards;animation-delay:calc(.2s + var(--i) * .08s)}
+.dc-go p{font:800 1.3rem var(--head);letter-spacing:-.01em}
+.dc-go .dc-fb{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.dc-go .dc-fb p{flex-basis:100%;font:400 1rem var(--body);color:var(--muted)}
 /* very narrow phones: keep the header on one row; Discord stays in the page and footer */
 @media (max-width:359px){header .icon-btn.dc-btn{display:none}}
 .get-box .price{font:800 1.8rem var(--head);margin:0 0 1rem}
@@ -401,6 +414,17 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
 </div>
 
 <p class="sr" id="dcLive" aria-live="polite"></p>
+
+<div class="dc-go" id="dcGo" hidden>
+  <div class="lm" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="bar" aria-hidden="true"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b><b style="--i:5"></b><b style="--i:6"></b><b style="--i:7"></b></div>
+  <p id="dcGoText" role="status">Opening Discord…</p>
+  <div class="dc-fb" id="dcGoFb" hidden>
+    <p>Your browser blocked the new tab. Use the button below instead.</p>
+    <a class="btn" id="dcGoLink" target="_blank" rel="noopener">Open Discord</a>
+    <button class="btn ghost" id="dcGoClose" type="button">Close</button>
+  </div>
+</div>
 
 <div class="wipe" id="wipe" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></div>
 
@@ -879,8 +903,32 @@ function glyph(name){
 
 /* Paste your Discord invite link between the quotes, for example "https://discord.gg/yourcode".
    While it is empty every Discord icon shows a "Coming soon" message on hover, focus or click,
-   and goes nowhere. Once it is set, the icons become links that open Discord in a new tab. */
-var DISCORD_URL="";
+   and goes nowhere. Once it is set, the icons become links: a short "Opening Discord" animation
+   plays, then Discord opens in a new tab. */
+var DISCORD_URL="https://discord.gg/42gYPRs9r";
+var dcBusy=false,dcFrom=null;
+function dcClose(){
+  dcBusy=false;document.getElementById('dcGo').hidden=true;
+  if(dcFrom&&document.contains(dcFrom))dcFrom.focus({preventScroll:true});
+}
+function openDiscord(from){
+  if(dcBusy)return;
+  var go=document.getElementById('dcGo'),fb=document.getElementById('dcGoFb'),txt=document.getElementById('dcGoText');
+  function launch(){
+    var w=window.open(DISCORD_URL,'_blank');
+    if(w){try{w.opener=null}catch(e){}dcClose();return}
+    /* the browser blocked the new tab: offer a normal link instead */
+    txt.textContent='Discord is ready';fb.hidden=false;document.getElementById('dcGoLink').focus();
+  }
+  dcBusy=true;dcFrom=from;
+  document.getElementById('dcGoLink').href=DISCORD_URL;
+  txt.textContent='Opening Discord…';fb.hidden=true;go.hidden=false;
+  if(reduce){launch();return}
+  setTimeout(launch,1000);
+}
+document.getElementById('dcGoClose').addEventListener('click',dcClose);
+document.getElementById('dcGoLink').addEventListener('click',function(){setTimeout(dcClose,0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('dcGo').hidden&&!document.getElementById('dcGoFb').hidden)dcClose()});
 function wireDiscord(root){
   (root||document).querySelectorAll('[data-discord]:not([data-wired])').forEach(function(b){
     b.setAttribute('data-wired','');
@@ -889,7 +937,13 @@ function wireDiscord(root){
       a.className=b.className;a.href=DISCORD_URL;a.target='_blank';a.rel='noopener';
       a.setAttribute('data-discord','');a.setAttribute('data-wired','');
       a.setAttribute('aria-label','Join our Discord (opens in a new tab)');a.title='Join our Discord';
-      a.innerHTML=glyph('discord');b.replaceWith(a);return;
+      a.innerHTML=glyph('discord');
+      a.addEventListener('click',function(e){
+        /* let middle-click, Ctrl/Cmd-click etc. behave normally */
+        if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();openDiscord(a);
+      });
+      b.replaceWith(a);return;
     }
     b.type='button';
     b.setAttribute('aria-label','Discord: coming soon');

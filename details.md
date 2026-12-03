@@ -2,7 +2,7 @@
 
 > Working notes kept on the `my-changes` branch only. Never merge this file into `main`.
 > Read this first at the start of every session, and update it whenever a change makes it out of date.
-> Last updated: 24 November 2026 (icon theme toggle with saved preference, Discord icons with "coming soon" tooltip).
+> Last updated: 3 December 2026 (Discord invite link added, with an "Opening Discord" animation).
 
 ---
 
@@ -104,8 +104,13 @@ It is a **single-page app with hash routing**, no backend.
 - **Discord**: every Discord control is `<button data-discord>` filled by `wireDiscord()`: a pixel gamepad icon plus a
   "Discord: coming soon" tooltip (hover, keyboard focus or click/tap; Esc hides it; clicks announce via the `#dcLive`
   screen-reader region). Places: header (hidden under 360px wide), "Join our Discord" box, footer, product-page side box.
-  When `DISCORD_URL` is set, each button is swapped for a real link that opens in a new tab.
-- **Third parties**: Google Fonts, Gmail (via mailto), Discord (link only), GitHub Pages.
+  `DISCORD_URL` is now set to `https://discord.gg/42gYPRs9r`, so each button is swapped for a real `<a>` link.
+  A plain click shows the `#dcGo` "Opening Discord…" overlay (same pixel-pop + bar animation as the page loader, ~1s),
+  then opens Discord in a new tab and returns focus to the icon. If the browser blocks the new tab, the overlay
+  shows an "Open Discord" link and a Close button (Esc also closes). Ctrl/Cmd/middle-click open the link normally.
+  With reduced motion turned on, Discord opens immediately with no animation.
+  If `DISCORD_URL` is emptied again, the icons go back to the "Discord: coming soon" tooltip.
+- **Third parties**: Google Fonts, Gmail (via mailto), Discord (invite link only), GitHub Pages, Netlify (preview).
 - **Auth / database / APIs**: none.
 
 ## 6. Data
@@ -140,7 +145,7 @@ No database. Nothing is stored on a server.
 
 **Unfinished (from TODO.md and code):**
 - All six `APPS` entries are **sample/placeholder** products (Pixel Drift, Block Keeper, Tidy Tasks, CallPilot Demo, Sprite Sizer, Invoice Snap); every `url`, `buyUrl`, `wishlistUrl` is empty, so every button says "Coming soon".
-- `DISCORD_URL` empty (Discord icons show "coming soon").
+- Discord invite added 3 Dec 2026; not verified from this environment (discord.com is blocked here) — check it is set to never expire.
 - Forms only open the visitor's email app (no form service). Newsletter is not a real mailing list.
 - AI demo uses a made-up plumber ("Hartley Plumbing", "Sam Patel, Exeter") — odd for a Newcastle studio.
 - No favicon, no social preview (Open Graph) image, one title/description for all "pages".
