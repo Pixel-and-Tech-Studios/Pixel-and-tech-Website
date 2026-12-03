@@ -2,7 +2,7 @@
 
 > Working notes kept on the `my-changes` branch only. Never merge this file into `main`.
 > Read this first at the start of every session, and update it whenever a change makes it out of date.
-> Last updated: 3 December 2026 (Discord invite link added, with an "Opening Discord" animation).
+> Last updated: 3 December 2026 (restored Jordan's Formspree forms that my first publish overwrote; safer publish routine).
 
 ---
 
@@ -13,9 +13,14 @@
 - Check `git branch --show-current` says `my-changes` before any change.
 - Push with `git push -u origin my-changes` (the branch must track `origin/my-changes`, never `origin/main`).
 - No `CLAUDE.md` file.
-- **Publishing to `main` (owner does the merge):** when asked, rebuild branch `ready-for-main` from the latest `origin/main`
-  plus only the site files from `my-changes` (`git checkout origin/my-changes -- index.html TODO.md` etc., never `details.md`),
-  push it, and give the owner the compare link. The owner opens and merges the pull request on GitHub. Never merge it myself.
+- **Teammates also change `main`** (e.g. Jordan's PR #1). At the start of every task: `git fetch origin` and
+  `git merge origin/main` into `my-changes`, so my work always sits on top of the latest `main`.
+- **Publishing to `main` (owner does the merge):** when asked, first merge the latest `origin/main` into `my-changes`
+  (step above) and test. Then rebuild branch `ready-for-main` from the latest `origin/main` plus only the site files from
+  `my-changes` (`git checkout my-changes -- index.html TODO.md` etc., never `details.md`). Before pushing, check
+  `git diff origin/main ready-for-main` contains ONLY my changes and removes nothing a teammate added.
+  On 3 Dec 2026 I skipped this and overwrote Jordan's Formspree forms on `main`; it was restored afterwards.
+  Push it, and give the owner the compare link. The owner opens and merges the pull request on GitHub. Never merge it myself.
   (`.gitignore` can't be used to keep `details.md` off `main`: the file is tracked, and untracked files are lost when a session ends.)
 - After each pushed change, give the owner the **branch preview link** (not GitHub, not the main site).
   Preview link: https://pixel-and-tech-preview.netlify.app (see section 9). Check it shows the new commit before sharing.
@@ -98,7 +103,10 @@ It is a **single-page app with hash routing**, no backend.
   - `#news` (newsletter) and the footer are not in `PAGES`, so they show on every main page.
 - **Software catalogue**: `APPS` array → `card()` builds cards for the Games list (type `Game`) and the filterable/searchable Software library (`renderLib()`), and `renderApp()` builds the product page (carousel, price, Buy / Download / Wishlist buttons, "More from us").
   Icons and placeholder screenshots are generated from a hash of the app name (`iconSVG`, `sceneSVG`), so they're stable but random-looking.
-- **Forms** (contact, careers, newsletter): no server. On submit they build a `mailto:` link and open the visitor's email app. Nothing is sent unless the visitor presses send.
+- **Forms**: no server of our own.
+  - **Newsletter** and **careers** (`#newsForm`, `#joinForm`): sent to **Formspree** with `fetch` (`https://formspree.io/f/xljbyrza` and
+    `https://formspree.io/f/xzerlpow`), then a browser `alert()` says whether it worked. Added by Jordan (jordanjohn12), PR #1, 30 Nov 2026.
+  - **Contact** (`#form`): still builds a `mailto:` link and opens the visitor's email app.
 - **Pixel Catch game**: canvas game loop with `requestAnimationFrame`; scores saved to `localStorage`.
 - **AI call demo**: plays a scripted fake conversation (`SCRIPT`) message by message. No real AI or phone service.
 - **Theme**: light/dark tokens in CSS. With no saved choice, the CSS `prefers-color-scheme` media query follows the device.
@@ -114,7 +122,7 @@ It is a **single-page app with hash routing**, no backend.
   shows an "Open Discord" link and a Close button (Esc also closes). Ctrl/Cmd/middle-click open the link normally.
   With reduced motion turned on, Discord opens immediately with no animation.
   If `DISCORD_URL` is emptied again, the icons go back to the "Discord: coming soon" tooltip.
-- **Third parties**: Google Fonts, Gmail (via mailto), Discord (invite link only), GitHub Pages, Netlify (preview).
+- **Third parties**: Google Fonts, Gmail (via mailto), Formspree (newsletter and careers forms), Discord (invite link only), GitHub Pages, Netlify (preview).
 - **Auth / database / APIs**: none.
 
 ## 6. Data
@@ -145,12 +153,15 @@ No database. Nothing is stored on a server.
 
 ## 8. Current state, issues and TODOs
 
-**Recent commits** (only two, both 20 Nov 2026 by Professorxrx): "Initial commit" (README) and "Add files via upload" (index.html + TODO.md). The site was generated with Claude and uploaded through the GitHub web UI. No PRs, no other active work. A leftover branch `claude/great-wozniak-c1tv8d` (identical to main) exists on GitHub from session setup.
+**Later history on `main`:** 30 Nov — Jordan's PR #1 "email updates" (Formspree forms). 3 Dec — PR #2 from `ready-for-main` (theme icon, Discord icons and link), which accidentally dropped Jordan's forms; restored in the next publish.
+
+**First commits** (both 20 Nov 2026 by Professorxrx): "Initial commit" (README) and "Add files via upload" (index.html + TODO.md). The site was generated with Claude and uploaded through the GitHub web UI. No PRs, no other active work. A leftover branch `claude/great-wozniak-c1tv8d` (identical to main) exists on GitHub from session setup.
 
 **Unfinished (from TODO.md and code):**
 - All six `APPS` entries are **sample/placeholder** products (Pixel Drift, Block Keeper, Tidy Tasks, CallPilot Demo, Sprite Sizer, Invoice Snap); every `url`, `buyUrl`, `wishlistUrl` is empty, so every button says "Coming soon".
 - Discord invite added 3 Dec 2026; not verified from this environment (discord.com is blocked here) — check it is set to never expire.
-- Forms only open the visitor's email app (no form service). Newsletter is not a real mailing list.
+- Contact form still opens the visitor's email app; newsletter and careers now use Formspree (newsletter sign-ups go to Formspree, not a real mailing-list service yet).
+- Privacy policy still says all forms open the visitor's email app; it doesn't mention Formspree. Needs updating.
 - AI demo uses a made-up plumber ("Hartley Plumbing", "Sam Patel, Exeter") — odd for a Newcastle studio.
 - No favicon, no social preview (Open Graph) image, one title/description for all "pages".
 - Privacy policy is a first draft and not legally reviewed. TODO.md still lists "create GitHub repo / turn on Pages" as not done, but both are now done.
