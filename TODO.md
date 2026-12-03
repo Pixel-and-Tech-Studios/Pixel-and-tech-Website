@@ -1,6 +1,6 @@
 # Pixel and Tech Studio website: to-do list
 
-Last updated: 20 November 2026
+Last updated: 3 December 2026
 
 `[x]` means done, `[ ]` means still to do. Items marked **(you)** need something from the team, because they depend on accounts, files or decisions I can't make for you.
 
@@ -17,7 +17,7 @@ Last updated: 20 November 2026
 - [x] Careers section (not hiring yet, collect contact details)
 - [x] Newsletter signup form (opens the visitor's email app)
 - [x] Press kit page and privacy policy page (first draft)
-- [x] Discord buttons (waiting for the invite link)
+- [x] Discord buttons (icons, linked to the invite with a short "Opening Discord" animation)
 - [x] Light and dark mode
 - [x] Site saved as `index.html` ready for GitHub
 
@@ -32,7 +32,7 @@ Last updated: 20 November 2026
 - [ ] Add real download links, or store links (Steam, itch.io, App Store, Google Play)
 - [ ] Add wishlist links for games that aren't out yet
 - [ ] Take screenshots (at least 3 per game) and record a short trailer if you have one
-- [ ] Add your real Discord invite link, set to never expire
+- [x] Add your real Discord invite link (check in Discord that it is set to never expire)
 - [ ] Check every piece of wording I wrote for the About, Services, FAQ and Careers sections, and change anything that doesn't sound like you
 - [ ] Decide whether the "How a project works" steps match how you really work
 - [ ] Replace the made-up plumber example in the AI call demo, or keep it
