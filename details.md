@@ -179,7 +179,7 @@ No database. Nothing is stored on a server.
 ## 9. Deployment and previews
 
 - **Host**: **GitHub Pages**, from the `main` branch (confirmed via the repo's "pages build and deployment" Actions runs).
-- **Expected live URL**: `https://pixel-and-tech-studios.github.io/Pixel-and-tech-Website/` — *not yet confirmed from this environment (outbound network to that host is blocked here); the owner should check under Settings → Pages.*
+- **Live URL (confirmed 3 Dec 2026)**: https://pixel-and-tech-studios.github.io/Pixel-and-tech-Website/ — the session environment allows this host so the live site can be checked.
 - **Branch preview: set up on Netlify (24 Nov 2026).** Netlify project `pixel-and-tech-preview`, branch to deploy = `my-changes`,
   no build command, publish directory = repo root. Every push to `my-changes` redeploys
   **https://pixel-and-tech-preview.netlify.app** (confirmed serving `my-changes`: `details.md` loads there and is not on `main`).
