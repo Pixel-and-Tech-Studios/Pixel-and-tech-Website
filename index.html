@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel and Tech Studio – games, software and web design</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Crect width='13' height='13' fill='%23E4007C'/%3E%3Crect x='16' width='13' height='13' fill='%23FFC72C'/%3E%3Crect y='16' width='13' height='13' fill='%2300A9CE'/%3E%3Crect x='16' y='16' width='13' height='13' fill='%231B1A4B'/%3E%3C/svg%3E">
 <meta name="description" content="Pixel and Tech Studio is a game studio and software company. We make our own games and offer custom software, web design and AI call handling for businesses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -267,9 +268,27 @@ nav a:hover{border-bottom-color:var(--magenta)}
 .get-box .acts-col{display:grid;gap:.9rem}
 .carousel{margin-top:2rem}
 .carousel:focus-visible{outline-offset:6px}
-.stage{position:relative;aspect-ratio:16/9;background:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--cyan);overflow:hidden;touch-action:pan-y}
+.stage{position:relative;aspect-ratio:16/10;background:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--cyan);overflow:hidden;touch-action:pan-y}
 .slide{position:absolute;inset:0;background:#1B1A4B}
 .slide img,.slide video,.slide svg{width:100%;height:100%;object-fit:cover;display:block}
+.slide.contain{background:var(--surface)}
+.slide.contain img{object-fit:contain}
+.thumb img.c{object-fit:contain;background:var(--surface)}
+.card-cover{display:block;border-bottom:2px solid var(--ink);aspect-ratio:16/10;overflow:hidden;background:var(--surface)}
+.card-cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+img.icon{display:block;object-fit:cover;background:var(--bg)}
+.page .tagline{font:700 1.3rem var(--head);color:var(--muted);margin-top:.6rem}
+.page ol{padding-left:1.4rem;margin:0}
+.get-box .more{margin-top:1.1rem;display:grid;gap:.4rem;font-size:.95rem}
+.get-box .more a{text-underline-offset:3px;text-decoration-color:var(--cyan);text-decoration-thickness:2px}
+#launch{padding-top:1.5rem;padding-bottom:clamp(2.5rem,5vw,3.5rem)}
+.launch{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;background:var(--surface);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--magenta);padding:1.75rem;position:relative}
+.launch .icon{width:96px;height:96px}
+.launch .badge{position:absolute;top:-17px;left:1.5rem;background:var(--sun);color:#1B1A4B;border:2px solid #1B1A4B;font:800 1rem var(--head);padding:.15rem .85rem;box-shadow:3px 3px 0 #1B1A4B}
+.launch .txt{flex:1 1 300px}
+.launch h2{font-size:clamp(1.4rem,3vw,2rem)}
+.launch p{color:var(--muted);margin-top:.5rem}
+.soon-box{border:2px dashed var(--ink);padding:1.5rem;background:var(--bg);color:var(--muted);margin-top:1.75rem;grid-column:1/-1}
 .play{position:absolute;inset:0;display:grid;place-items:center}
 .play b{width:76px;height:76px;background:#FFC72C;border:2px solid #1B1A4B;display:grid;place-items:center;box-shadow:4px 4px 0 #E4007C}
 .play b::after{content:"";border-left:24px solid #1B1A4B;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
@@ -278,13 +297,39 @@ nav a:hover{border-bottom-color:var(--magenta)}
 .car-btn.prev{left:.75rem}
 .car-btn.next{right:.75rem}
 .car-bar{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;color:var(--muted);font-size:.95rem}
-.thumbs{display:flex;gap:.6rem;margin-top:.5rem;overflow-x:auto;padding:.25rem .25rem .6rem}
+.thumbs{display:flex;gap:.6rem;margin-top:.5rem;overflow-x:auto;padding:.25rem}
 .thumb{flex:none;position:relative;width:112px;aspect-ratio:16/9;padding:0;border:2px solid var(--line);background:#1B1A4B;cursor:pointer;overflow:hidden}
 .thumb:hover{border-color:var(--ink)}
 .thumb[aria-current="true"]{border-color:var(--magenta);outline:2px solid var(--magenta);outline-offset:1px}
 .thumb img,.thumb svg{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .vb{position:absolute;right:4px;bottom:4px;width:20px;height:20px;background:#FFC72C;border:2px solid #1B1A4B;display:grid;place-items:center}
 .thumb .vb::after{content:"";border-left:6px solid #1B1A4B;border-top:4px solid transparent;border-bottom:4px solid transparent;margin-left:2px}
+
+/* pixel scroll bar */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{width:0;height:0}
+.pxbar{position:fixed;right:5px;top:calc(env(safe-area-inset-top,0px) + 78px);bottom:12px;width:14px;z-index:50;display:flex;flex-direction:column;gap:3px;cursor:pointer;touch-action:none;transition:opacity .25s}
+.pxbar::before{content:"";position:absolute;inset:0 -8px}
+.pxbar.off{opacity:0;pointer-events:none}
+.pxbar i{display:block;flex:1 1 0;min-height:0;background:transparent;border:2px solid var(--line)}
+.pxbar:hover i:not(.on){border-color:var(--ink)}
+.pxbar i.on{background:var(--c);border-color:var(--ink)}
+.pxbar i.pop{animation:popb .22s ease-out}
+@keyframes popb{from{transform:scale(1.9)}to{transform:scale(1)}}
+@media (max-width:700px){.pxbar{width:10px;right:3px}}
+/* pixel style for scroll areas inside the page */
+textarea,.chat{scrollbar-width:thin;scrollbar-color:var(--magenta) var(--line)}
+textarea::-webkit-scrollbar,.chat::-webkit-scrollbar{height:10px;width:10px}
+textarea::-webkit-scrollbar-track,.chat::-webkit-scrollbar-track{background:var(--line)}
+textarea::-webkit-scrollbar-thumb,.chat::-webkit-scrollbar-thumb{background:var(--magenta);border:2px solid var(--ink);border-radius:0}
+.thumbs{scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.pxh{display:flex;gap:3px;height:14px;margin-top:.15rem;cursor:pointer;touch-action:none;position:relative}
+.pxh::before{content:"";position:absolute;inset:-8px 0}
+.pxh.off{display:none}
+.pxh i{display:block;flex:1 1 0;min-width:0;background:transparent;border:2px solid var(--line)}
+.pxh:hover i:not(.on){border-color:var(--ink)}
+.pxh i.on{background:var(--c);border-color:var(--ink)}
 
 /* loader */
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:1.75rem;animation:loaderOut .3s ease 1s forwards}
@@ -428,6 +473,8 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
 
 <div class="wipe" id="wipe" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i></div>
 
+<div class="pxbar off" id="pxbar" aria-hidden="true"></div>
+
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Pixel and Tech Studio home">
@@ -460,9 +507,9 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
     <div class="wrap hero-grid">
       <div>
         <h1>We build software for your business and make our own games.</h1>
-        <p class="lede">Pixel and Tech Studio is a small software company and game studio. Play our games, download our apps, or work with us on a website, an app or an AI receptionist.</p>
+        <p class="lede">Pixel and Tech Studio is a small software company and game studio. Try our songwriting app Barline, play our games, or work with us on a website, an app or an AI receptionist.</p>
         <div class="cta-row">
-          <a class="btn" href="#games">Play our games</a>
+          <a class="btn" href="#app-barline">Try Barline</a>
           <a class="btn ghost" href="#contact">Start a project</a>
         </div>
       </div>
@@ -477,6 +524,10 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
     </div>
   </section>
 
+  <section id="launch">
+    <div class="wrap"><div class="launch" id="launchBox"></div></div>
+  </section>
+
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track" id="tickerTrack"></div>
   </div>
@@ -485,9 +536,9 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
     <div class="wrap">
       <h2>Where would you like to go?</h2>
       <div class="tiles">
-        <a class="tile" href="#games" style="--c:var(--magenta)"><h3>Games</h3><p>Play Pixel Catch and download our games.</p></a>
+        <a class="tile" href="#games" style="--c:var(--magenta)"><h3>Games</h3><p>Play Pixel Catch and see what we’re making.</p></a>
         <a class="tile" href="#services" style="--c:var(--cyan)"><h3>Services</h3><p>Custom software, web design and AI call handling.</p></a>
-        <a class="tile" href="#software" style="--c:var(--sun)"><h3>Software library</h3><p>Browse and download everything we’ve released.</p></a>
+        <a class="tile" href="#software" style="--c:var(--sun)"><h3>Software library</h3><p>Try Barline and everything else we’ve released.</p></a>
         <a class="tile" href="#about" style="--c:var(--ink)"><h3>About us</h3><p>Meet the studio and read our questions and answers.</p></a>
         <a class="tile" href="#hiring" style="--c:var(--magenta)"><h3>Careers</h3><p>We’re not hiring yet, but we’d love to hear from you.</p></a>
         <a class="tile" href="#contact" style="--c:var(--cyan)"><h3>Contact</h3><p>Tell us about your project.</p></a>
@@ -500,7 +551,7 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
       <div class="games-top">
         <div>
           <h2>Our games</h2>
-          <p class="lede">We design and release our own games. Try a tiny one right here, then download the full games below.</p>
+          <p class="lede">We design and release our own games. Try a tiny one right here while our first full games are in development.</p>
           <div class="legend" aria-label="How to score">
             <div><i style="background:var(--magenta)"></i> Catch pink pixels for 1 point</div>
             <div><i style="background:var(--sun)"></i> Catch gold pixels for 3 points</div>
@@ -527,12 +578,12 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
           </div>
         </div>
       </div>
-      <h3 class="cards-title">Games you can download</h3>
+      <h3 class="cards-title">On the way</h3>
       <div class="lib-grid" id="gameList"></div>
     </div>
   </section>
 
-  <section id="community" style="padding-top:0">
+  <section id="community" style="padding-top:clamp(2.5rem,5vw,3.5rem)">
     <div class="wrap">
       <div class="dc-box">
         <div data-icon="chat"></div>
@@ -602,7 +653,7 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
       <div class="lib-head">
         <div>
           <h2>Software library</h2>
-          <p class="lede">Everything we’ve released, free to download and use.</p>
+          <p class="lede">Everything we’ve released, starting with Barline.</p>
         </div>
         <div class="tools">
           <input class="search" id="search" type="search" placeholder="Search software" aria-label="Search software">
@@ -668,8 +719,8 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
     <div class="wrap">
       <h2>Questions people ask</h2>
       <div class="faq-list">
-        <details><summary>How do I download your software?</summary><p>Open the software library, choose a game, app or tool, and press Download. Each card shows which devices it works on and how big the file is.</p></details>
-        <details><summary>Do you make games for other people?</summary><p>No. We make and release our own games. For businesses we build custom software, websites and AI call handling.</p></details>
+        <details><summary>How do I download your software?</summary><p>Open the software library and choose an item. Web apps like Barline open in your browser, so there is nothing to download. Anything you can download shows a Download button, the devices it works on and the file size.</p></details>
+        <details><summary>Do you make games for other people?</summary><p>No. We make and release our own games. For businesses we build custom software. We can also give game developers access to some of our game development tools.</p></details>
         <details><summary>How much does a project cost?</summary><p>It depends on what you need. Send us a few details and we’ll reply with a written estimate before any work starts.</p></details>
         <details><summary>How does AI call handling work?</summary><p>Your calls are answered by an AI that follows the instructions you give it. It can take messages, book appointments and pass urgent calls to you, then send you a summary.</p></details>
       </div>
@@ -789,7 +840,7 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
     <dl class="facts-dl">
       <dt>Name</dt><dd>Pixel and Tech Studio</dd>
       <dt>Based in</dt><dd>Newcastle upon Tyne, UK</dd>
-      <dt>Our products</dt><dd>Original games and apps, free to download from our website</dd>
+      <dt>Our products</dt><dd>Original games and apps, starting with Barline, a songwriting web app</dd>
       <dt>For businesses</dt><dd>Custom software and apps, web design, AI call handling</dd>
       <dt>Press contact</dt><dd><a href="mailto:pixelandtech.uk@gmail.com">pixelandtech.uk@gmail.com</a></dd>
     </dl>
@@ -850,42 +901,268 @@ footer a:hover{text-decoration:underline;text-decoration-color:#FFC72C;text-deco
    While `url` is empty the button shows "Coming soon".
    type must be "Game", "App" or "Tool".
    kind is "download" (a file) or "web" (a web app or website that opens in a new tab).
-   long and features fill each item's own page. These are sample entries.
+   launch (optional) shows a "new release" banner on the home page. Keep it on only the newest item.
+   long, features, steps, pricing, links and media fill each item's own page (see Barline).
    price is text such as "Free" or "£4.99".
    buyUrl and wishlistUrl are links to a store page (Steam, itch.io, App Store, Google Play).
    media is the carousel on the item's page. Leave it empty for placeholders, or list items like
    { type:"image", src:"...", alt:"..." } and { type:"video", src:"...", poster:"..." }. */
 var APPS = [
-  { name:"Pixel Drift", type:"Game", kind:"download", platform:"Windows, Mac", version:"1.0", size:"84 MB", price:"£4.99",
-    desc:"A fast top-down racing game with short tracks and ghost replays of your best laps.",
-    long:"Pixel Drift is a fast top-down racer built around short tracks you can learn in a few laps. Race the clock, then race a ghost of your best run.",
-    features:["Short tracks that take under a minute to learn","Ghost replays of your best laps","Play with a keyboard or a game controller"],
-    url:"", buyUrl:"", wishlistUrl:"", media:[] },
-  { name:"Block Keeper", type:"Game", kind:"download", platform:"Android", version:"0.9", size:"46 MB", price:"Free",
-    desc:"A calm puzzle game where you build stable towers from oddly shaped blocks.",
-    long:"Block Keeper is a calm puzzle game about building towers that stay up. Drop oddly shaped blocks, keep the balance and see how high you can go.",
-    features:["Simple one-touch controls","A relaxed mode with no timer","New block shapes as your tower grows"],
-    url:"", buyUrl:"", wishlistUrl:"", media:[] },
-  { name:"Tidy Tasks", type:"App", kind:"download", platform:"Windows, Mac", version:"1.2", size:"32 MB", price:"Free",
-    desc:"A simple to-do app that sorts your day into what to do now, next and later.",
-    long:"Tidy Tasks is a simple to-do app. Add what you need to do and it sorts your day into now, next and later, so you always know where to start.",
-    features:["Sorts tasks into now, next and later","Quick add from the keyboard","Clean, distraction-free layout"],
-    url:"", buyUrl:"", wishlistUrl:"", media:[] },
-  { name:"CallPilot Demo", type:"App", kind:"web", platform:"Any browser", version:"0.5", size:"", price:"Free",
-    desc:"Try our AI call handler. It answers a test call, takes a message and books a slot.",
-    long:"Try our AI call handler without installing anything. Start a test call, leave a message and see how it books a slot and sends a summary to the team.",
-    features:["Runs in your browser, nothing to install","A test call for a made-up business","See the summary sent to the team"],
-    url:"", buyUrl:"", wishlistUrl:"", media:[] },
-  { name:"Sprite Sizer", type:"Tool", kind:"web", platform:"Any browser", version:"1.1", size:"", price:"Free",
-    desc:"Resize and tidy pixel art in a batch without blurring the edges.",
-    long:"Sprite Sizer resizes pixel art in whole batches while keeping every edge sharp, so your sprites look the same at any size.",
-    features:["Keeps pixel edges sharp when resizing","Resize many images at once","Works in any modern browser"],
-    url:"", buyUrl:"", wishlistUrl:"", media:[] },
-  { name:"Invoice Snap", type:"Tool", kind:"download", platform:"Windows", version:"1.0", size:"18 MB", price:"Free",
-    desc:"Turn a few typed lines into a clean PDF invoice you can send straight away.",
-    long:"Invoice Snap turns a few typed lines into a clean PDF invoice. Fill in who and what, and send it straight away.",
-    features:["Type a few lines, get a PDF invoice","Saves your business details for next time","Simple templates that look professional"],
-    url:"", buyUrl:"", wishlistUrl:"", media:[] }
+  {
+    "name": "Barline",
+    "type": "App",
+    "kind": "web",
+    "platform": "Any web browser",
+    "version": "",
+    "size": "",
+    "price": "Free to start",
+    "launch": {
+      "badge": "New",
+      "headline": "We’ve just published our new SaaS, Barline",
+      "text": "A songwriting pad with live rhymes, a beat that plays while you write, and a check of your whole song. Try it now, free to start.",
+      "cta": "Try Barline now"
+    },
+    "tagline": "Write the song, not the blank page.",
+    "desc": "A songwriting pad with live rhymes, beats and song checks. Free to start.",
+    "long": "Barline is a songwriting pad for people who write. Open it in your browser (no download, no sign-up) and start with a blank page. As you type, Barline shows perfect and near rhymes for the line above, similar words that still rhyme, and the rhyme pattern of your verse. Turn on a backing beat and tap your lines to it, add chords, flip between takes of a line, and see the shape of the whole song in the song map.\n\nWhen you're stuck, optional AI helpers can plan a song in your genre, rewrite, shorten or freshen a line, finish a verse (with every rhyme checked by Barline itself), and suggest words in another language. They are AI suggestions, they ask your permission first, and the writer always decides.\n\nWhen you're done, export a PDF or a lyric card, or format your lyrics for Genius, DistroKid or Musixmatch. Your songs stay in your browser unless you sign in to back them up. Barline is free to start, works offline, installs from your browser, and is for ages 13 and over.",
+    "features": [
+      {
+        "t": "Live rhymes:",
+        "d": "Perfect and near rhymes for the line above appear beside your writing as you type."
+      },
+      {
+        "t": "Similar words:",
+        "d": "Words that mean the same and still rhyme, to swap in without losing the sound."
+      },
+      {
+        "t": "A beat while you write:",
+        "d": "Pick a backing beat and tempo, then tap your lines to it so the words line up."
+      },
+      {
+        "t": "Song map:",
+        "d": "A strip under the song name shows every section, so you can see the shape of the song."
+      },
+      {
+        "t": "Takes and chords:",
+        "d": "Keep several takes of a line and flip between them. Add chords above any word."
+      },
+      {
+        "t": "Check your song:",
+        "d": "A whole-song check, a cringe meter and highlights for repeated words and worn-out phrases."
+      },
+      {
+        "t": "Story coach (AI):",
+        "d": "Choose a genre and Barline plans the shape of a song and what each section should do."
+      },
+      {
+        "t": "Line doctor (AI):",
+        "d": "Rewrite, shorten or freshen a single line, and keep the take you like."
+      },
+      {
+        "t": "Lyric completion (AI):",
+        "d": "Tell it what happens next and it suggests lines, with every rhyme checked by Barline."
+      },
+      {
+        "t": "Other-language words (AI):",
+        "d": "Suggestions in Spanish, French, Portuguese, German or Italian that mean the same or rhyme."
+      },
+      {
+        "t": "Export:",
+        "d": "A PDF, a lyric card image, or your lyrics formatted for Genius, DistroKid or Musixmatch."
+      },
+      {
+        "t": "Back up (optional):",
+        "d": "Sign in with your email, with no password, to keep songs on all your devices."
+      }
+    ],
+    "who": "Songwriters, rappers and poets who write lyrics, students and bedroom writers, and anyone who stares at a blank page. For ages 13 and over.",
+    "steps": [
+      {
+        "t": "Open and write.",
+        "d": "No account, no setup. Start on a blank page, or paste a song and it splits into sections."
+      },
+      {
+        "t": "Hear it and check it.",
+        "d": "Play a beat, try the rhymes, and let the Check tab compare each part of the song."
+      },
+      {
+        "t": "Finish and keep it.",
+        "d": "Tidy the lines that are stuck, export a PDF or a lyric card, and back it up if you want to."
+      }
+    ],
+    "pricing": "Free to start. There is no limit on writing, rhymes or beats, plus a monthly allowance of AI help: 2 Story plans, 20 line rewrites, 10 lyric completions and 3 deep checks, and 2 songs backed up to the cloud. Pro, at £6.99 a month, is coming soon, with much higher limits.",
+    "aiNote": "Barline has no ads and no tracking. The AI helpers are optional and ask your permission first. When you use one, only the text you ask about is sent, through Barline's server, to Anthropic's Claude to get a suggestion, and Barline doesn't keep it.",
+    "extra": [
+      [
+        "Account",
+        "Optional, only to back songs up"
+      ],
+      [
+        "Age",
+        "13 and over"
+      ],
+      [
+        "Offline",
+        "Works offline and installs from your browser"
+      ]
+    ],
+    "links": [
+      {
+        "label": "Visit Barline",
+        "url": "https://barline.uk"
+      },
+      {
+        "label": "See the features",
+        "url": "https://barline.uk/features.html"
+      },
+      {
+        "label": "How it works",
+        "url": "https://barline.uk/how-it-works.html"
+      },
+      {
+        "label": "See the plans",
+        "url": "https://barline.uk/plans.html"
+      },
+      {
+        "label": "Questions (FAQ)",
+        "url": "https://barline.uk/faq.html"
+      },
+      {
+        "label": "Privacy",
+        "url": "https://barline.uk/privacy.html"
+      },
+      {
+        "label": "Terms",
+        "url": "https://barline.uk/terms.html"
+      }
+    ],
+    "url": "https://barline.uk/app/",
+    "openLabel": "Try Barline free",
+    "buyUrl": "",
+    "wishlistUrl": "",
+    "cover": "images/barline/barline-05-writing-rhymes-desktop.jpg",
+    "icon": "images/barline/icon.png",
+    "media": [
+      {
+        "type": "image",
+        "src": "images/barline/barline-05-writing-rhymes-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-05-writing-rhymes-desktop.jpg",
+        "alt": "Barline suggesting perfect and near rhymes for \"night\" while a song is being written.",
+        "cap": "Perfect and near rhymes appear beside the line as you type."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-06-verse-written-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-06-verse-written-desktop.jpg",
+        "alt": "A four-line verse written in Barline, with the song map above it.",
+        "cap": "A finished verse, with the song map above it."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-07-beat-tab-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-07-beat-tab-desktop.jpg",
+        "alt": "Barline's Beat tab, where you set a tempo and play a backing beat while you write.",
+        "cap": "Pick a beat and a tempo, and write along to it."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-08-check-tab-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-08-check-tab-desktop.jpg",
+        "alt": "Barline's Check tab with a song map and a cringe meter.",
+        "cap": "The Check tab: a song map and a cringe meter."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-09-export-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-09-export-desktop.jpg",
+        "alt": "Barline's export window for making a PDF of a song.",
+        "cap": "Export a PDF of your song."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-10-export-for-platform-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-10-export-for-platform-desktop.jpg",
+        "alt": "Barline formatting lyrics for Genius, with a list of what it changed.",
+        "cap": "Lyrics formatted for Genius, with a list of what changed."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-11-dark-mode-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-11-dark-mode-desktop.jpg",
+        "alt": "Barline in dark mode.",
+        "cap": "Dark mode for late-night writing."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-12-phone-first-screen.jpg",
+        "thumb": "images/barline/thumbs/barline-12-phone-first-screen.jpg",
+        "alt": "Barline on a phone: a blank song with a \"Tell me a story\" button.",
+        "cap": "A blank song on a phone, with a button to tell Barline what happened.",
+        "fit": "contain"
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-13-phone-rhyme-bubble.jpg",
+        "thumb": "images/barline/thumbs/barline-13-phone-rhyme-bubble.jpg",
+        "alt": "On a phone, Barline shows rhymes for \"night\" in a bubble above the line being typed.",
+        "cap": "On a phone, rhymes appear in a bubble above the word you are typing.",
+        "fit": "contain"
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-14-phone-verse-song-map.jpg",
+        "thumb": "images/barline/thumbs/barline-14-phone-verse-song-map.jpg",
+        "alt": "A four-line verse in Barline on a phone.",
+        "cap": "A verse on a phone, with the song map pinned at the top.",
+        "fit": "contain"
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-15-phone-beat-tab.jpg",
+        "thumb": "images/barline/thumbs/barline-15-phone-beat-tab.jpg",
+        "alt": "Barline's Beat panel on a phone.",
+        "cap": "The Beat panel on a phone.",
+        "fit": "contain"
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-16-phone-more-menu.jpg",
+        "thumb": "images/barline/thumbs/barline-16-phone-more-menu.jpg",
+        "alt": "Barline's More menu on a phone, listing the writing and AI tools.",
+        "cap": "The writing tools and the optional AI helpers.",
+        "fit": "contain"
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-04-front-page-phone.jpg",
+        "thumb": "images/barline/thumbs/barline-04-front-page-phone.jpg",
+        "alt": "Barline's front page on a phone.",
+        "cap": "Barline on your phone's browser.",
+        "fit": "contain"
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-01-front-page-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-01-front-page-desktop.jpg",
+        "alt": "Barline's front page: \"Write the song, not the blank page.\"",
+        "cap": "Write the song, not the blank page."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-02-features-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-02-features-desktop.jpg",
+        "alt": "Barline's features: live rhymes, similar words, a beat, song checks, line doctor, story coach.",
+        "cap": "Live rhymes, similar words, a beat, song checks and optional AI help in one pad."
+      },
+      {
+        "type": "image",
+        "src": "images/barline/barline-03-how-it-works-desktop.jpg",
+        "thumb": "images/barline/thumbs/barline-03-how-it-works-desktop.jpg",
+        "alt": "How Barline works in three steps: open and write, hear it and check it, finish and keep it.",
+        "cap": "Open it, hear it, finish it."
+      }
+    ]
+  }
 ];
 
 /* ---- small pixel icons drawn in the text colour ("A" = filled pixel) ---- */
@@ -996,18 +1273,21 @@ function iconSVG(name){
   }
   return '<svg class="icon" viewBox="-0.5 -0.5 6 6" aria-hidden="true" shape-rendering="crispEdges" style="background:#F6F7FC">'+cells+'</svg>';
 }
+function iconFor(a){return a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" width="64" height="64">':iconSVG(a.name)}
 function card(a){
   var web=a.kind==='web',slug=slugOf(a.name);
   var btn=a.url
-    ? (web?'<a class="btn sm" href="'+esc(a.url)+'" target="_blank" rel="noopener">Open</a>':'<a class="btn sm" href="'+esc(a.url)+'" download rel="noopener">Download</a>')
+    ? (web?'<a class="btn sm" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.openLabel||'Open')+'</a>':'<a class="btn sm" href="'+esc(a.url)+'" download rel="noopener">Download</a>')
     : '<button class="btn sm" disabled>Coming soon</button>';
+  var foot=web?'Runs in your browser':(a.version?'Version '+esc(a.version)+(a.size?', '+esc(a.size):''):'');
   return '<article class="app">'+
-    '<div class="app-top">'+iconSVG(a.name)+'<div><h3><a class="title-link" href="#'+slug+'">'+esc(a.name)+'</a></h3><small>'+esc(a.type)+' for '+esc(a.platform)+'</small></div></div>'+
+    (a.cover?'<a class="card-cover" href="#'+slug+'" tabindex="-1" aria-hidden="true"><img src="'+esc(a.cover)+'" alt="" loading="lazy"></a>':'')+
+    '<div class="app-top">'+iconFor(a)+'<div><h3><a class="title-link" href="#'+slug+'">'+esc(a.name)+'</a></h3><small>'+esc(a.type)+' for '+esc(a.platform)+'</small></div></div>'+
     '<p class="desc">'+esc(a.desc)+'</p>'+
-    '<div class="app-foot"><span>'+(web?'Runs in your browser':'Version '+esc(a.version)+', '+esc(a.size))+'</span><span class="acts"><a class="btn ghost sm" href="#'+slug+'">Details</a>'+btn+'</span></div>'+
+    '<div class="app-foot"><span>'+foot+'</span><span class="acts"><a class="btn ghost sm" href="#'+slug+'">Details</a>'+btn+'</span></div>'+
     '</article>';
 }
-document.getElementById("gameList").innerHTML=APPS.filter(function(a){return a.type==="Game"}).map(card).join("");
+(function(){var g=APPS.filter(function(a){return a.type==="Game"});document.getElementById("gameList").innerHTML=g.length?g.map(card).join(""):'<div class="soon-box">Our first games are still in development. Join our Discord to hear when they are ready to play.</div>'})();
 
 var lib=document.getElementById("lib"),emptyMsg=document.getElementById("empty"),filt="all",q="";
 function renderLib(){
@@ -1287,7 +1567,7 @@ var FACT_SHEET=[
 
 /* ---- page views: privacy and press kit ---- */
 var mainEl=document.getElementById('top'),vPriv=document.getElementById('viewPrivacy'),vPress=document.getElementById('viewPress'),wasView=false;
-var PAGES={home:['.hero','.ticker','#tiles','#community'],games:['#games','#community'],services:['#services','#ai','#process'],software:['#software'],about:['#about','#faq'],hiring:['#hiring'],contact:['#contact']};
+var PAGES={home:['.hero','#launch','.ticker','#tiles','#community'],games:['#games','#community'],services:['#services','#ai','#process'],software:['#software'],about:['#about','#faq'],hiring:['#hiring'],contact:['#contact']};
 var ALIAS={'':'home',top:'home',home:'home',games:'games',services:'services',ai:'services',process:'services',software:'software',about:'about',faq:'about',hiring:'hiring',careers:'hiring',contact:'contact'};
 var ALLSEL=[].concat.apply([],Object.keys(PAGES).map(function(k){return PAGES[k]}));
 var curPage=null,shown=null,shownApp=null,wipeTimer=null,wipeOff=null;
@@ -1319,16 +1599,17 @@ function mediaFor(a){
   return m;
 }
 function slideHTML(m,a,k){
-  var open='<div class="slide" data-cap="'+esc(m.alt||'')+'"'+(k?' hidden':'')+'>';
+  var cap=m.cap||m.alt||'';
+  var open='<div class="slide'+(m.fit==='contain'?' contain':'')+'" data-cap="'+esc(cap)+'"'+(k?' hidden':'')+'>';
   if(m.ph)return open+sceneSVG(a.name,m.type==='video'?0:k)+(m.type==='video'?'<div class="play"><b></b></div>':'')+'</div>';
   if(m.type==='video')return open+'<video controls preload="metadata" playsinline'+(m.poster?' poster="'+esc(m.poster)+'"':'')+' src="'+esc(m.src)+'"></video></div>';
-  return open+'<img src="'+esc(m.src)+'" alt="'+esc(m.alt||a.name+' screenshot')+'"></div>';
+  return open+'<img src="'+esc(m.src)+'" alt="'+esc(m.alt||a.name+' screenshot')+'"'+(k?' loading="lazy"':'')+'></div>';
 }
 function thumbHTML(m,a,k){
   var inner;
   if(m.ph)inner=sceneSVG(a.name,m.type==='video'?0:k);
-  else if(m.type==='video')inner=m.poster?'<img src="'+esc(m.poster)+'" alt="">':'';
-  else inner='<img src="'+esc(m.src)+'" alt="">';
+  else if(m.type==='video')inner=m.poster?'<img src="'+esc(m.poster)+'" alt="" loading="lazy">':'';
+  else inner='<img'+(m.fit==='contain'?' class="c"':'')+' src="'+esc(m.thumb||m.src)+'" alt="" loading="lazy">';
   return '<button class="thumb" type="button" aria-label="Show item '+(k+1)+(m.type==='video'?' (video)':'')+'" aria-current="'+(k?'false':'true')+'">'+inner+(m.type==='video'?'<span class="vb"></span>':'')+'</button>';
 }
 function initCarousel(el){
@@ -1360,7 +1641,7 @@ function initCarousel(el){
 function actionsFor(a){
   var web=a.kind==='web',out=[];
   if(a.buyUrl)out.push('<a class="btn" href="'+esc(a.buyUrl)+'" target="_blank" rel="noopener">'+esc(a.buyLabel||'Buy now')+'</a>');
-  if(a.url)out.push(web?'<a class="btn" href="'+esc(a.url)+'" target="_blank" rel="noopener">Open web app</a>':'<a class="btn" href="'+esc(a.url)+'" download rel="noopener">Download</a>');
+  if(a.url)out.push(web?'<a class="btn" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.openLabel||'Open web app')+'</a>':'<a class="btn" href="'+esc(a.url)+'" download rel="noopener">Download</a>');
   if(a.wishlistUrl)out.push('<a class="btn ghost" href="'+esc(a.wishlistUrl)+'" target="_blank" rel="noopener">'+esc(a.wishlistLabel||'Add to wishlist')+'</a>');
   if(!out.length)out.push('<button class="btn" disabled>Coming soon</button>');
   if(a.type==='Game'&&!a.wishlistUrl&&!a.buyUrl)out.push('<button class="btn ghost" disabled>Wishlist link coming soon</button>');
@@ -1369,22 +1650,34 @@ function actionsFor(a){
 function renderApp(a){
   var web=a.kind==='web',med=mediaFor(a),n=med.length;
   var back=a.type==='Game'?'<a class="back" href="#games">Back to games</a>':'<a class="back" href="#software">Back to the software library</a>';
-  var feats=(a.features||[]).map(function(f){return '<li>'+esc(f)+'</li>'}).join('');
+  var paras=String(a.long||a.desc).split(/\n\n+/).map(function(x){return '<p class="app-long">'+esc(x)+'</p>'}).join('');
+  var feats=(a.features||[]).map(function(f){return typeof f==='string'?'<li>'+esc(f)+'</li>':'<li><b>'+esc(f.t)+'</b> '+esc(f.d)+'</li>'}).join('');
+  var secs='';
+  if(a.who)secs+='<h2>Who it is for</h2><p>'+esc(a.who)+'</p>';
+  if(a.steps&&a.steps.length)secs+='<h2>How it works</h2><ol>'+a.steps.map(function(x){return '<li><b>'+esc(x.t)+'</b> '+esc(x.d)+'</li>'}).join('')+'</ol>';
+  if(a.pricing)secs+='<h2>Pricing</h2><p>'+esc(a.pricing)+'</p>';
+  if(a.aiNote)secs+='<h2>AI and privacy</h2><p>'+esc(a.aiNote)+'</p>';
   var others=APPS.filter(function(x){return x!==a}).slice(0,3).map(card).join('');
   var slides=med.map(function(m,k){return slideHTML(m,a,k)}).join('');
   var thumbs=med.map(function(m,k){return thumbHTML(m,a,k)}).join('');
+  var rows='<dt>Type</dt><dd>'+esc(a.type)+'</dd><dt>Works on</dt><dd>'+esc(a.platform)+'</dd>';
+  if(a.version)rows+='<dt>Version</dt><dd>'+esc(a.version)+'</dd>';
+  rows+='<dt>Size</dt><dd>'+(web?'Nothing to download':esc(a.size))+'</dd>';
+  (a.extra||[]).forEach(function(r){rows+='<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'});
+  var more=(a.links&&a.links.length)?'<div class="more">'+a.links.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>'}).join('')+'</div>':'';
   appBody.innerHTML=back+
-    '<div class="app-hero">'+iconSVG(a.name)+'<div><h1>'+esc(a.name)+'</h1><div class="tags"><span class="tag">'+esc(a.type)+'</span><span class="tag">'+(web?'Web app':'Download')+'</span><span class="tag">'+esc(a.platform)+'</span></div></div></div>'+
+    '<div class="app-hero">'+iconFor(a)+'<div><h1>'+esc(a.name)+'</h1>'+(a.tagline?'<p class="tagline">'+esc(a.tagline)+'</p>':'')+'<div class="tags"><span class="tag">'+esc(a.type)+'</span><span class="tag">'+(web?'Web app':'Download')+'</span><span class="tag">'+esc(a.platform)+'</span></div></div></div>'+
     '<div class="carousel" tabindex="0" aria-roledescription="carousel" aria-label="'+esc(a.name)+' videos and screenshots">'+
       '<div class="stage">'+slides+(n>1?'<button class="car-btn prev" type="button" aria-label="Previous">\u2039</button><button class="car-btn next" type="button" aria-label="Next">\u203a</button>':'')+'</div>'+
       '<div class="car-bar"><span class="cap" aria-live="polite"></span><span class="count"></span></div>'+
       (n>1?'<div class="thumbs">'+thumbs+'</div>':'')+
     '</div>'+
-    '<div class="app-cols"><div><p class="app-long">'+esc(a.long||a.desc)+'</p>'+(feats?'<h2>What you can do</h2><ul>'+feats+'</ul>':'')+'</div>'+
+    '<div class="app-cols"><div>'+paras+(feats?'<h2>What you can do</h2><ul>'+feats+'</ul>':'')+secs+'</div>'+
     '<aside class="get-box"><h3>'+(web?'Try ':'Get ')+esc(a.name)+'</h3>'+(a.price?'<p class="price">'+esc(a.price)+'</p>':'')+'<div class="acts-col">'+actionsFor(a)+'</div>'+
-    '<dl><dt>Type</dt><dd>'+esc(a.type)+'</dd><dt>Works on</dt><dd>'+esc(a.platform)+'</dd><dt>Version</dt><dd>'+esc(a.version)+'</dd><dt>Size</dt><dd>'+(web?'Nothing to download':esc(a.size))+'</dd></dl><p class="dc-note"><span>Questions or feedback? Chat with us on Discord.</span><button class="icon-btn ico dc-btn" type="button" data-discord></button></p></aside></div>'+
-    '<h2>More from us</h2><div class="lib-grid">'+others+'</div>';
+    '<dl>'+rows+'</dl>'+more+'<p class="dc-note"><span>Questions or feedback? Chat with us on Discord.</span><button class="icon-btn ico dc-btn" type="button" data-discord></button></p></aside></div>'+
+    (others?'<h2>More from us</h2><div class="lib-grid">'+others+'</div>':'');
   initCarousel(appBody.querySelector('.carousel'));
+  pxScrollX(appBody.querySelector('.thumbs'));
   wireDiscord(appBody);
   document.title=a.name+' \u2013 Pixel and Tech Studio';
 }
@@ -1430,6 +1723,92 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 route();
+/* ---- horizontal pixel scroll bar for a scrolling strip (the screenshot thumbnails) ---- */
+function pxScrollX(el){
+  if(!el)return;
+  var bar=document.createElement('div');
+  bar.className='pxh off';bar.setAttribute('aria-hidden','true');
+  el.insertAdjacentElement('afterend',bar);
+  var blocks=[],N=0,last=-1,drag=false,COL=['var(--magenta)','var(--sun)','var(--cyan)','var(--ink)'];
+  function maxS(){return Math.max(0,el.scrollWidth-el.clientWidth)}
+  function build(){
+    var n=Math.max(8,Math.floor((el.clientWidth+3)/17));
+    if(n===N)return;
+    bar.innerHTML='';blocks=[];
+    for(var i=0;i<n;i++){var b=document.createElement('i');b.style.setProperty('--c',COL[i%4]);bar.appendChild(b);blocks.push(b)}
+    N=n;last=-1;
+  }
+  function update(){
+    build();
+    var m=maxS(),x=el.scrollLeft||0;
+    bar.classList.toggle('off',m<4);
+    var k=m?Math.round(Math.min(1,Math.max(0,x/m))*N):0;
+    if(x>2&&k===0)k=1;
+    if(k===last)return;
+    for(var i=0;i<N;i++){blocks[i].className=i<k?'on':''}
+    last=k;
+  }
+  function seek(e){
+    var r=bar.getBoundingClientRect(),p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    el.scrollTo({left:p*maxS(),behavior:'instant'});
+  }
+  function end(){drag=false}
+  bar.addEventListener('pointerdown',function(e){drag=true;try{bar.setPointerCapture(e.pointerId)}catch(x){}seek(e);e.preventDefault()});
+  bar.addEventListener('pointermove',function(e){if(drag)seek(e)});
+  bar.addEventListener('pointerup',end);
+  bar.addEventListener('pointercancel',end);
+  el.addEventListener('scroll',update,{passive:true});
+  function onResize(){if(!bar.isConnected){window.removeEventListener('resize',onResize);return}update()}
+  window.addEventListener('resize',onResize);
+  if(window.ResizeObserver){new ResizeObserver(update).observe(el)}
+  update();
+}
+
+/* ---- pixel scroll bar: blocks fill as you scroll; click or drag to jump ---- */
+(function(){
+  var bar=document.getElementById('pxbar'),blocks=[],N=0,last=-1,drag=false,raf=0;
+  var COL=['var(--magenta)','var(--sun)','var(--cyan)','var(--ink)'];
+  function maxScroll(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight)}
+  function build(){
+    var n=Math.max(8,Math.floor((bar.clientHeight+3)/17));
+    if(n===N)return;
+    bar.innerHTML='';blocks=[];
+    for(var i=0;i<n;i++){var b=document.createElement('i');b.style.setProperty('--c',COL[i%4]);bar.appendChild(b);blocks.push(b)}
+    N=n;last=-1;update();
+  }
+  function update(){
+    raf=0;
+    var m=maxScroll(),y=window.pageYOffset||0;
+    bar.classList.toggle('off',m<8);
+    var k=m?Math.round(Math.min(1,Math.max(0,y/m))*N):0;
+    if(y>2&&k===0)k=1;
+    if(k===last)return;
+    for(var i=0;i<N;i++){blocks[i].className=i<k?(i===k-1&&last>=0&&k>last&&!reduce?'on pop':'on'):''}
+    last=k;
+  }
+  function queue(){if(!raf)raf=requestAnimationFrame(update)}
+  function seek(e){
+    var r=bar.getBoundingClientRect(),p=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    window.scrollTo({top:p*maxScroll(),behavior:'instant'});
+  }
+  function end(){drag=false}
+  bar.addEventListener('pointerdown',function(e){drag=true;try{bar.setPointerCapture(e.pointerId)}catch(x){}seek(e);e.preventDefault()});
+  bar.addEventListener('pointermove',function(e){if(drag)seek(e)});
+  bar.addEventListener('pointerup',end);
+  bar.addEventListener('pointercancel',end);
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',function(){build();queue()});
+  if(window.ResizeObserver){new ResizeObserver(queue).observe(document.body)}
+  build();
+})();
+(function(){
+  var box=document.getElementById('launchBox'),sec=document.getElementById('launch'),a=null,i;
+  for(i=0;i<APPS.length;i++){if(APPS[i].launch){a=APPS[i];break}}
+  if(!a){if(sec&&sec.parentNode)sec.parentNode.removeChild(sec);return}
+  var L=a.launch,slug=slugOf(a.name);
+  var go=a.url?'<a class="btn" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(L.cta||'Try it now')+'</a>':'';
+  box.innerHTML='<span class="badge">'+esc(L.badge||'New')+'</span>'+iconFor(a)+'<div class="txt"><h2>'+esc(L.headline)+'</h2><p>'+esc(L.text)+'</p></div><div class="acts">'+go+'<a class="btn ghost" href="#'+slug+'">See details</a></div>';
+})();
 wireDiscord(document);
 var ld=document.getElementById('loader');
 setTimeout(function(){if(ld)ld.hidden=true},1400);

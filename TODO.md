@@ -1,6 +1,6 @@
 # Pixel and Tech Studio website: to-do list
 
-Last updated: 3 December 2026
+Last updated: 8 December 2026
 
 `[x]` means done, `[ ]` means still to do. Items marked **(you)** need something from the team, because they depend on accounts, files or decisions I can't make for you.
 
@@ -20,18 +20,26 @@ Last updated: 3 December 2026
 - [x] Discord buttons (icons, linked to the invite with a short "Opening Discord" animation)
 - [x] Light and dark mode
 - [x] Site saved as `index.html` ready for GitHub
+- [x] Barline added as the first real software, with 16 screenshots, a full description, features, pricing text and links
+- [x] "New release" banner for Barline on the home page
+- [x] Site packaged with an `images` folder (screenshots) ready to deploy
 
 ---
 
 ## 2. Must do before launch
 
 ### Real content **(you)**
-- [ ] Replace the six sample software entries with your real games, apps and tools
-- [ ] Write a real description and a "What you can do" list for each one
+- [ ] Add your other real games, apps and tools as you finish them (the six sample entries have been removed)
+- [ ] For each new item, write a description and a "What you can do" list (Barline is done)
 - [ ] Decide prices (or "Free") for each item
-- [ ] Add real download links, or store links (Steam, itch.io, App Store, Google Play)
+- [ ] Add real download links, or store links (Steam, itch.io, App Store, Google Play) for anything that is not a web app
 - [ ] Add wishlist links for games that aren't out yet
-- [ ] Take screenshots (at least 3 per game) and record a short trailer if you have one
+- [ ] Take screenshots (at least 3 per item) and record a short trailer if you have one
+- [ ] Barline: add screenshots of the Story coach and Lyric completion (they need a real AI answer, so take them in the live app)
+- [ ] When you release the next product, move the `launch` block from Barline to the new item in the `APPS` list, so the home page banner shows the newest release
+- [ ] Barline: switch the pricing text to the "Pro can be bought" version when Pro goes live
+- [ ] Barline: retake the front page and Pro screenshots if you change how they look
+- [ ] Decide the studio name for public text. Barline's description said "Pixel and Tech Studios" but this site says "Pixel and Tech Studio"
 - [x] Add your real Discord invite link (check in Discord that it is set to never expire)
 - [ ] Check every piece of wording I wrote for the About, Services, FAQ and Careers sections, and change anything that doesn't sound like you
 - [ ] Decide whether the "How a project works" steps match how you really work
@@ -52,7 +60,8 @@ Last updated: 3 December 2026
 - [ ] Check you have the right to use any music, art or fonts in your games
 
 ### Hosting and domain **(you)**
-- [ ] Create a GitHub account and repository, and upload `index.html`
+- [x] Create a GitHub account and repository
+- [ ] Upload `index.html` and the new `images` folder to the GitHub repository (the screenshots will not show without the folder)
 - [ ] Turn on GitHub Pages (Settings, then Pages)
 - [ ] Buy a domain, for example pixelandtech.co.uk
 - [ ] Point the domain at the site and turn on HTTPS
@@ -100,8 +109,9 @@ Last updated: 3 December 2026
 
 ## 5. How the site is built (for whoever updates it)
 
-- The whole site is one file, `index.html`. No build step is needed.
-- Your software list is the `APPS` list near the top of the script. Each entry has its name, type, price, links and carousel media.
+- The site is `index.html` plus an `images` folder (screenshots are in `images/barline`). No build step is needed.
+- Your software list is the `APPS` list near the top of the script. Each entry has its name, type, price, links and carousel media. Barline is the worked example to copy.
+- To add screenshots for a new item, put the image files in `images/<item-name>/` and list them in that item's `media`.
 - Your Discord invite link goes in `DISCORD_URL`, just above `wireDiscord`.
 - The press kit download buttons only work on the Claude-hosted version of the site. On GitHub they're hidden.
 - To change anything, ask Claude for an updated `index.html`, then upload it to the GitHub repo again.
